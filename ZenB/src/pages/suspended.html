@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title id="page-title">Suspended Tab - ZenBrowse</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .container {
+        text-align: center;
+        max-width: 600px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 60px 40px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      }
+
+      .icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 30px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+      }
+
+      h1 {
+        font-size: 32px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        letter-spacing: -0.5px;
+      }
+
+      .subtitle {
+        font-size: 18px;
+        opacity: 0.9;
+        margin-bottom: 30px;
+        line-height: 1.5;
+      }
+
+      .tab-info {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 20px;
+        border-radius: 12px;
+        margin: 30px 0;
+        text-align: left;
+      }
+
+      .tab-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .tab-url {
+        font-size: 14px;
+        opacity: 0.8;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .actions {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 15px 30px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-primary {
+        background: white;
+        color: #667eea;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+
+      .stats {
+        margin-top: 40px;
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .stat {
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 24px;
+        font-weight: bold;
+        display: block;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        opacity: 0.8;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 40px 20px;
+        }
+
+        h1 {
+          font-size: 24px;
+        }
+
+        .subtitle {
+          font-size: 16px;
+        }
+
+        .actions {
+          flex-direction: column;
+        }
+
+        .btn {
+          padding: 12px 24px;
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="icon">💤</div>
+      <h1>Tab Suspended</h1>
+      <p class="subtitle">
+        This tab has been suspended to save memory and improve performance
+      </p>
+
+      <div class="tab-info">
+        <div class="tab-title" id="original-title">Page Title</div>
+        <div class="tab-url" id="original-url">https://example.com</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="restore-btn">Restore Tab</button>
+        <button class="btn btn-secondary" id="close-btn">Close Tab</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-number" id="memory-saved">~50MB</span>
+          <span class="stat-label">Memory Saved</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" id="time-suspended">5m</span>
+          <span class="stat-label">Suspended</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Parse URL parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      const originalUrl = urlParams.get("url");
+      const originalTitle = urlParams.get("title");
+
+      // Update page content
+      if (originalTitle) {
+        document.getElementById("original-title").textContent = originalTitle;
+        document.getElementById(
+          "page-title"
+        ).textContent = `${originalTitle} - Suspended`;
+      }
+
+      if (originalUrl) {
+        document.getElementById("original-url").textContent = originalUrl;
+      }
+
+      // Handle restore button
+      document.getElementById("restore-btn").addEventListener("click", () => {
+        if (originalUrl) {
+          window.location.href = originalUrl;
+        }
+      });
+
+      // Handle close button
+      document.getElementById("close-btn").addEventListener("click", () => {
+        window.close();
+      });
+
+      // Update time suspended (mock implementation)
+      let startTime = Date.now();
+      function updateTime() {
+        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+        const minutes = Math.floor(elapsed / 60);
+        const seconds = elapsed % 60;
+
+        let timeText;
+        if (minutes > 0) {
+          timeText = `${minutes}m`;
+          if (seconds > 0) timeText += ` ${seconds}s`;
+        } else {
+          timeText = `${seconds}s`;
+        }
+
+        document.getElementById("time-suspended").textContent = timeText;
+      }
+
+      // Update time every second
+      setInterval(updateTime, 1000);
+      updateTime();
+
+      // Mock memory calculation
+      const memoryEstimate = Math.floor(Math.random() * 100 + 20);
+      document.getElementById(
+        "memory-saved"
+      ).textContent = `~${memoryEstimate}MB`;
+    </script>
+  </body>
+</html>
