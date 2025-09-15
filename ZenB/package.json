@@ -1,0 +1,48 @@
+{
+  "name": "zenbrowse",
+  "version": "1.0.0",
+  "description": "A cleaner, faster, and more private web browsing experience through intelligent distraction removal and privacy protection",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "build-extension": "npm run build && node scripts/build-extension.js",
+    "preview": "vite preview",
+    "package": "node scripts/package.js",
+    "setup": "node scripts/dev-setup.js",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "lint:fix": "eslint . --ext ts,tsx --fix"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "webextension-polyfill": "^0.10.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.246",
+    "@types/node": "^20.8.0",
+    "@types/react": "^18.2.15",
+    "@types/react-dom": "^18.2.7",
+    "@types/webextension-polyfill": "^0.10.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vitejs/plugin-react": "^4.0.3",
+    "eslint": "^8.45.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.3",
+    "typescript": "^5.0.2",
+    "vite": "^4.4.5",
+    "vite-plugin-web-extension": "^4.1.6",
+    "archiver": "^5.3.1"
+  },
+  "keywords": [
+    "browser-extension",
+    "chrome-extension",
+    "ad-blocker",
+    "privacy",
+    "distraction-free",
+    "reading-mode"
+  ],
+  "author": "ZenBrowse Team",
+  "license": "MIT"
+}
